@@ -82,8 +82,11 @@ async def list_knowledge_bases(
 ):
     """List knowledge bases for current user."""
     try:
-        service = KnowledgeBaseService(db)
-        knowledge_bases = service.get_knowledge_bases(skip=skip, limit=limit)
+        # 直接在路由中使用current_user.id过滤，而不是依赖UserContext
+        knowledge_bases = db.query(KnowledgeBase).filter(
+            KnowledgeBase.created_by == current_user.id,
+            KnowledgeBase.is_active == True
+        ).offset(skip).limit(limit).all()
         
         result = []
         for kb in knowledge_bases:
