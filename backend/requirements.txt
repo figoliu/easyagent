@@ -70,6 +70,7 @@ structlog>=23.1.0
 # 安全
 cryptography>=41.0.0
 passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.0  # 直接使用bcrypt库处理密码哈希
 python-jose[cryptography]>=3.3.0
 
 # 性能优化

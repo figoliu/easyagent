@@ -133,7 +133,7 @@ router.beforeEach(async (to, from, next) => {
   
   // Set page title
   if (to.meta.title) {
-    document.title = `${to.meta.title} - openAgent`
+    document.title = `${to.meta.title} - easyagent`
   }
   
   const userStore = useUserStore()

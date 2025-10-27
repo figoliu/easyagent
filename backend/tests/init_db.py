@@ -38,9 +38,9 @@ original_cwd = os.getcwd()
 # 设置工作目录为backend，以便找到.env文件
 os.chdir(backend_dir)
 
-from open_agent.db.database import get_db, init_db
-from open_agent.services.user import UserService
-from open_agent.utils.schemas import UserCreate
+from easyagent.db.database import get_db, init_db
+from easyagent.services.user import UserService
+from easyagent.utils.schemas import UserCreate
 import asyncio
 
 
@@ -71,7 +71,7 @@ async def create_test_user():
         user_data = UserCreate(
             username='test',
             email='test@example.com',
-            password='123456',
+            password='123456',  # 使用更短的密码测试
             full_name='Test User 1'
         )
 
@@ -79,6 +79,11 @@ async def create_test_user():
         existing_user = user_service.get_user_by_email(user_data.email)
         if existing_user:
             print(f'User already exists: {existing_user.username} ({existing_user.email})')
+            # 更新现有用户的密码
+            from easyagent.services.auth import AuthService
+            existing_user.hashed_password = AuthService.get_password_hash(user_data.password)
+            db.commit()
+            print(f'User password updated successfully')
             return existing_user
 
         # Create new user
